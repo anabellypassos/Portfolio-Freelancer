@@ -40,8 +40,18 @@
   z-index: 1;
 }
 
+/* Terminal sobreposto ao canto da foto */
+.about-terminal {
+  position: absolute;
+  right: -40px;
+  bottom: -50px;
+  width: 78%;
+  z-index: 3;
+}
+
 /* CONTEÚDO DE TEXTO */
 .about-header h2 {
+  font-family: var(--font-display);
   font-size: 2.5rem;
   color: #2d2d2d;
   display: flex;
@@ -55,7 +65,7 @@
 }
 
 .about-subtitle {
-    font-family: 'Roboto',sans-serif;
+    font-family: var(--font-body);
   font-size: 1.2rem;
   color: #444;
   font-weight: 500;
@@ -63,7 +73,7 @@
 }
 
 .about-text p {
-        font-family: 'Roboto',sans-serif;
+        font-family: var(--font-body);
 
   color: #666;
   line-height: 1.8;
@@ -106,7 +116,7 @@
 }
 
 .feature-mini-card span {
-        font-family: 'Roboto',sans-serif;
+        font-family: var(--font-body);
 
   font-size: 0.9rem;
   font-weight: 600;
@@ -123,12 +133,29 @@
   }
 
   .about-header h2 {
+  font-family: var(--font-display);
     justify-content: center;
   }
 
   .about-image {
     max-width: 450px;
     margin: 0 auto;
+  }
+
+  .about-image-container {
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .about-terminal {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin: -60px auto 0;
+    padding: 0 16px;
+    display: flex;
+    justify-content: center;
   }
 
   .about-features-grid {

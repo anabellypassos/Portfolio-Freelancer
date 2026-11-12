@@ -1,0 +1,122 @@
+.contact-section {
+  position: relative;
+  padding: 110px 5%;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Malha de pontos no canto, mesma linguagem do topo */
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(184, 115, 115, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 45% 60% at 0% 50%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse 45% 60% at 0% 50%, #000 20%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.contact-intro h2 {
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  color: #1a1a1a;
+  margin: 0 0 18px;
+}
+
+.contact-intro > p {
+  color: var(--ink-soft);
+  line-height: 1.75;
+  margin: 0 0 34px;
+  max-width: 440px;
+}
+
+.contact-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-channels a,
+.contact-channels .ch-static {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.contact-channels a:hover {
+  background: var(--rose-50);
+  border-color: var(--line);
+  transform: translateX(4px);
+}
+
+.contact-channels small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--rose-dark);
+  margin-bottom: 2px;
+}
+
+.ch-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rose-100);
+  color: var(--rose-dark);
+  flex-shrink: 0;
+}
+
+.btn-link {
+  background: none;
+  border: 0;
+  color: var(--rose-dark);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .contact-intro {
+    text-align: center;
+  }
+
+  .contact-intro > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-channels {
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: left;
+  }
+}

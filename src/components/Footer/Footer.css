@@ -18,7 +18,7 @@
 }
 
 .cta-text h2 {
-  font-family: 'Sora', serif;
+  font-family: var(--font-display);
   font-size: 2.2rem;
   color: #2d2d2d;
   max-width: 500px;
@@ -27,7 +27,7 @@
 }
 
 .cta-text p {
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-body);
 
   color: #666;
   font-size: 1.1rem;
@@ -41,7 +41,7 @@
 /* Botão WhatsApp */
 .btn-whatsapp {
   background-color: #e094a4;
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--font-body);
   color: white;
   padding: 16px 32px;
   border-radius: 16px;
@@ -61,7 +61,7 @@
 
 /* Botão Ver Projetos */
 .btn-projects {
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--font-body);
   border: 1px solid #e094a4;
   color: #e094a4;
   padding: 16px 32px;
@@ -91,6 +91,7 @@
 .footer-bottom-container {
   max-width: 1200px;
   margin: 0 auto;
+  gap: 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -103,24 +104,28 @@
 }
 
 .footer-logo {
-  font-family: 'Sora', serif;
+  font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: bold;
 }
 
 .footer-logo-copy p {
-    font-family: "Roboto", sans-serif;
+  max-width: 340px;
+  line-height: 1.5;
+    font-family: var(--font-body);
   font-size: 0.85rem;
   opacity: 0.9;
 }
 
 .footer-nav {
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
 }
 
 .footer-nav a {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-body);
   color: white;
   text-decoration: none;
   font-size: 0.9rem;

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /avaliar
+
+Sitemap: https://www.anabellypassos.com.br/sitemap.xml

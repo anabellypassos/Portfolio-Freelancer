@@ -3,48 +3,139 @@
 
 <head>
   <meta charset="UTF-8" />
-  <!-- Favicon para navegadores -->
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-
-  <!-- Ícones para Android -->
-  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-
-  <!-- Ícone para dispositivos Apple -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-
-
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- SEO - Título que vende seu serviço -->
-  <title>Anabelly Passos | Sites, Sistemas e Experiências Digitais</title>
-
-  <!-- Meta Tags para captar clientes e SEO -->
+  <!-- SEO principal -->
+  <title>Anabelly Passos · Desenvolvedora de Sites e Sistemas em Salvador</title>
   <meta name="description"
-    content="Desenvolvimento de sites de alta performance, sistemas web e interfaces estratégicas (UI/UX) que conectam e vendem. Transforme sua ideia em resultados reais." />
-  <meta name="keywords"
-    content="criação de sites, desenvolvedor web, UI/UX design, portfolio anabelly passos, react, desenvolvimento de sistemas" />
+    content="Criação de sites profissionais, landing pages, lojas virtuais e sistemas web em Salvador (BA) e para todo o Brasil. Design UI/UX, SEO e foco em gerar clientes." />
   <meta name="author" content="Anabelly Passos" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.anabellypassos.com.br/" />
+  <meta name="theme-color" content="#D48E8E" />
+  <meta name="geo.region" content="BR-BA" />
+  <meta name="geo.placename" content="Salvador" />
 
-  <!-- Google Fonts - As fontes 'verídicas' que passam profissionalismo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
-    rel="stylesheet">
+  <!-- Google Search Console: cole aqui o código de verificação (ou verifique pelo DNS) -->
+  <!-- <meta name="google-site-verification" content="SEU_CODIGO_AQUI" /> -->
 
+  <!-- Ícones -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <meta property="og:title" content="Anabelly Passos - Desenvolvimento & Design" />
-  <meta property="og:description" content="Criação de soluções digitais de alto valor." />
+  <!-- Compartilhamento (WhatsApp, LinkedIn, Instagram, Facebook) -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Anabelly Passos" />
+  <meta property="og:url" content="https://www.anabellypassos.com.br/" />
+  <meta property="og:title" content="Anabelly Passos · Desenvolvedora de Sites e Sistemas" />
+  <meta property="og:description"
+    content="Sites, sistemas web e interfaces UI/UX que geram clientes. Salvador (BA) e todo o Brasil." />
+  <meta property="og:image" content="https://www.anabellypassos.com.br/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Anabelly Passos, desenvolvedora de sites e sistemas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anabelly Passos · Desenvolvedora de Sites e Sistemas" />
+  <meta name="twitter:description"
+    content="Sites, sistemas web e interfaces UI/UX que geram clientes. Salvador (BA) e todo o Brasil." />
+  <meta name="twitter:image" content="https://www.anabellypassos.com.br/og-image.jpg" />
 
+  <!-- Imagem principal carrega primeiro (melhora a nota de velocidade) -->
+  <link rel="preload" as="image" href="/img/hero-1.webp" type="image/webp" fetchpriority="high" />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Dados estruturados: dizem ao Google quem você é, o que faz e onde atende -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.anabellypassos.com.br/#negocio",
+        "name": "Anabelly Passos · Desenvolvimento de Sites e Sistemas",
+        "url": "https://www.anabellypassos.com.br/",
+        "image": "https://www.anabellypassos.com.br/og-image.jpg",
+        "logo": "https://www.anabellypassos.com.br/android-chrome-512x512.png",
+        "description": "Criação de sites profissionais, landing pages, lojas virtuais, sistemas web e design UI/UX em Salvador (BA) e para todo o Brasil.",
+        "telephone": "+55-71-99615-8874",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Salvador",
+          "addressRegion": "BA",
+          "addressCountry": "BR"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Salvador" },
+          { "@type": "State", "name": "Bahia" },
+          { "@type": "Country", "name": "Brasil" }
+        ],
+        "founder": { "@id": "https://www.anabellypassos.com.br/#anabelly" },
+        "sameAs": [
+          "https://www.instagram.com/anabelly_passos/",
+          "https://www.linkedin.com/in/anabelly-passos-a4b44623b/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Serviços",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Criação de sites institucionais" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing pages" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lojas virtuais (e-commerce)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas web sob medida" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI/UX Design" } }
+          ]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.anabellypassos.com.br/#anabelly",
+        "name": "Anabelly Passos",
+        "jobTitle": "Desenvolvedora Web e Designer UI/UX",
+        "url": "https://www.anabellypassos.com.br/",
+        "image": "https://www.anabellypassos.com.br/og-image.jpg",
+        "worksFor": { "@id": "https://www.anabellypassos.com.br/#negocio" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Salvador",
+          "addressRegion": "BA",
+          "addressCountry": "BR"
+        },
+        "knowsAbout": ["Desenvolvimento de sites", "React", "Sistemas web", "UI/UX Design", "SEO", "Landing pages"],
+        "sameAs": [
+          "https://www.instagram.com/anabelly_passos/",
+          "https://www.linkedin.com/in/anabelly-passos-a4b44623b/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.anabellypassos.com.br/#site",
+        "url": "https://www.anabellypassos.com.br/",
+        "name": "Anabelly Passos",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://www.anabellypassos.com.br/#negocio" }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
   <div id="root"></div>
+  <noscript>
+    <h1>Anabelly Passos · Desenvolvedora de Sites e Sistemas em Salvador</h1>
+    <p>Criação de sites, landing pages, lojas virtuais, sistemas web e UI/UX para Salvador e todo o Brasil.
+      Fale comigo pelo WhatsApp: <a href="https://wa.me/5571996158874">(71) 99615-8874</a>.</p>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

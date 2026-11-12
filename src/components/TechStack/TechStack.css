@@ -1,0 +1,91 @@
+.stack-strip {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 5%;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.stack-label {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--rose-dark);
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.stack-viewport {
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.stack-track {
+  display: flex;
+  width: max-content;
+  animation: stackScroll 60s linear infinite;
+  will-change: transform;
+}
+
+.stack-strip:hover .stack-track {
+  animation-play-state: paused;
+}
+
+.stack-row {
+  display: flex;
+  gap: 40px;
+  padding: 0 20px;
+  margin: 0;
+  list-style: none;
+}
+
+.stack-row li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.stack-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--rose);
+  transform: rotate(45deg);
+}
+
+@keyframes stackScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .stack-label {
+    display: none;
+  }
+
+  .stack-row {
+    gap: 28px;
+  }
+
+  .stack-row li {
+    font-size: 0.8rem;
+  }
+}
+
+/* Mesmo com "menos animações" ligado no sistema, a faixa continua passando, só que mais devagar */
+@media (prefers-reduced-motion: reduce) {
+  .stack-track {
+    animation-duration: 120s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

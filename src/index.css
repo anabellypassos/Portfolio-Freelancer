@@ -1,8 +1,118 @@
+/* ===== Base global ===== */
+:root {
+  --rose: #D48E8E;
+  --rose-dark: #B87373;
+  --rose-deep: #C26F82;
+  --rose-50: #FFFAF9;
+  --rose-100: #FDF1F1;
+  --rose-200: #FCE7EA;
+  --ink: #2E2526;
+  --ink-soft: #6B5D5E;
+  --line: rgba(184, 115, 115, 0.18);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
-  scroll-behavior: smooth; /* Faz a rolagem ser suave */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
+img {
+  max-width: 100%;
 }
 
 /* Garante que o título da seção não fique escondido atrás da nav-bar fixa */
 section {
-  scroll-margin-top: 80px; 
+  scroll-margin-top: 80px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--rose-200);
+  color: var(--ink);
+}
+
+/* Rótulo "técnico" usado acima dos títulos das seções */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--rose-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Barra de progresso de leitura */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+  transform-origin: 0 50%;
+  z-index: 2000;
+}
+
+/* Quem prefere menos movimento (configuração do sistema) vê o site sem animações */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

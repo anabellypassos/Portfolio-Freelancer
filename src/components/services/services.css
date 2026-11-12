@@ -1,7 +1,25 @@
 .services-section {
+  position: relative;
   padding: 100px 5%;
   background-color: #fdfdfd; /* Fundo quase branco, bem limpo */
   text-align: center;
+  overflow: hidden;
+}
+
+/* Malha de pontos que some nas bordas */
+.services-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(184, 115, 115, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+
+.services-container {
+  position: relative;
 }
 
 .services-container {
@@ -12,6 +30,10 @@
 /* Cabeçalho */
 .services-header {
   margin-bottom: 60px;
+}
+
+.services-header .eyebrow {
+  margin-bottom: 6px;
 }
 
 .star-icon {
@@ -29,7 +51,7 @@
 }
 
 .services-header p {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   color: #777;
   font-size: 1.1rem;
 }
@@ -42,6 +64,7 @@
 }
 
 .service-card {
+  position: relative;
   background: #fff;
   padding: 45px 30px;
   border-radius: 25px;
@@ -53,9 +76,81 @@
   align-items: center;
 }
 
+/* Borda que acende seguindo o mouse */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(184, 115, 115, 0.95), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Luz suave por dentro do card */
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(252, 231, 234, 0.7), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.service-card:hover::after,
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.service-card .service-index {
+  position: absolute;
+}
+
 .service-card:hover {
   box-shadow: 0 20px 50px rgba(226, 158, 158, 0.15);
-  border-color: #E29E9E;
+  border-color: transparent;
+}
+
+/* Número no canto, estilo editor de código */
+.service-index {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(184, 115, 115, 0.55);
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+}
+
+.service-tags li {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--rose-dark);
+  background: var(--rose-100);
+  border: 1px solid rgba(212, 142, 142, 0.25);
+  padding: 4px 9px;
+  border-radius: 6px;
 }
 
 /* Ícones circulares */
@@ -78,7 +173,7 @@
 }
 
 .service-card h3 {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   font-size: 1.3rem;
   font-weight: 600;
   color: #333;
@@ -86,7 +181,7 @@
 }
 
 .service-card p {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   color: #666;
   line-height: 1.6;

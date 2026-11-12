@@ -16,13 +16,14 @@
 }
 
 .process-header h2 {
+    font-family: var(--font-display);
     font-size: 2.8rem;
     color: #1a1a1a;
     margin-bottom: 15px;
 }
 
 .process-header p {
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--font-body);
     font-size: 1.1rem;
     color: #666;
     font-weight: 300;
@@ -44,9 +45,19 @@
     left: 10%;
     right: 10%;
     height: 2px;
-    border-top: 2px dotted #f9a8d4;
-    /* Rosa suave */
+    border-top: 2px dotted #f3c2cf;
     z-index: 1;
+}
+
+.process-line-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -2px;
+    height: 2px;
+    background: linear-gradient(90deg, #E29E9E, #B87373);
+    transform-origin: left center;
+    display: block;
 }
 
 .process-step {
@@ -79,6 +90,34 @@
     transition: all 0.3s ease;
 }
 
+.icon-circle {
+    position: relative;
+}
+
+/* Pulso que acende cada etapa em sequência, acompanhando a linha */
+.icon-circle::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 2px solid #E29E9E;
+    opacity: 0;
+}
+
+.process-grid.lit .icon-circle {
+    border-color: #E29E9E;
+    transition: border-color 0.4s ease var(--d), box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.process-grid.lit .icon-circle::after {
+    animation: stepPing 1.3s ease-out var(--d) 1 both;
+}
+
+@keyframes stepPing {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.45); opacity: 0; }
+}
+
 .process-step:hover .icon-circle {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(219, 39, 119, 0.15);
@@ -86,6 +125,7 @@
 }
 
 .step-badge {
+    font-family: var(--font-mono);
     position: absolute;
     top: 0;
     right: -5px;
@@ -95,7 +135,7 @@
     height: 30px;
     border-radius: 50%;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 500;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -104,7 +144,7 @@
 }
 
 .step-title {
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-body);
     font-size: 1.25rem;
     font-weight: 700;
     color: #1a1a1a;
@@ -112,11 +152,12 @@
 }
 
 .step-description {
+    margin: 0 auto;
     font-size: 0.95rem;
     color: #555;
     line-height: 1.6;
     max-width: 200px;
-    font-family: 'Roboto', sans-serif;
+    font-family: var(--font-body);
 }
 
 /* RESPONSIVIDADE */

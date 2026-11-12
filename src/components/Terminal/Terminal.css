@@ -1,0 +1,77 @@
+.terminal {
+  width: 100%;
+  max-width: 400px;
+  background: #2B2224;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(46, 37, 38, 0.28);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  text-align: left;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #362B2D;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E59A9A;
+}
+
+.terminal-dots i:nth-child(2) { background: #EBC48E; }
+.terminal-dots i:nth-child(3) { background: #9DCBA8; }
+
+.terminal-title {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.terminal-body {
+  padding: 16px 18px 20px;
+  font-size: 0.78rem;
+  line-height: 1.75;
+  min-height: 196px;
+}
+
+.t-line {
+  color: #F6EDEC;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.t-prompt {
+  color: #E8A3A3;
+}
+
+.t-out {
+  color: #BFAEAE;
+  margin-bottom: 6px;
+}
+
+.t-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #E8A3A3;
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}

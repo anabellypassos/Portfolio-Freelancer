@@ -1,0 +1,309 @@
+/* Estilos compartilhados pelos formulários (orçamento e avaliação) */
+.form-window {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(184, 115, 115, 0.12);
+  overflow: hidden;
+  text-align: left;
+}
+
+.form-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  background: #FBF5F4;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #9B8A8A;
+}
+
+.form-window-bar .dots {
+  display: flex;
+  gap: 6px;
+}
+
+.form-window-bar .dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #E59A9A;
+}
+
+.form-window-bar .dots i:nth-child(2) { background: #EBC48E; }
+.form-window-bar .dots i:nth-child(3) { background: #9DCBA8; }
+
+.bar-status {
+  margin-left: auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--rose-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-status.bar-success { color: #2F8A5E; }
+.bar-status.bar-error { color: #B03E3B; }
+
+.bar-caret {
+  width: 6px;
+  height: 0.95em;
+  background: currentColor;
+  animation: barCaret 1s steps(1) infinite;
+}
+
+@keyframes barCaret {
+  50% { opacity: 0; }
+}
+
+/* Linha que corre embaixo do campo em foco */
+.field input,
+.field select,
+.field textarea {
+  background-image: linear-gradient(90deg, var(--rose), var(--rose-dark));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 2px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background-size: 100% 2px;
+}
+
+.form-body {
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label,
+.field legend {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0;
+}
+
+.field .opt {
+  font-weight: 400;
+  color: #a39596;
+  font-size: 0.78rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background-color: var(--rose-50);
+  border: 1px solid #EEDADA;
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, background-size 0.45s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  background-color: #fff;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(212, 142, 142, 0.18);
+}
+
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: #C0504D;
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: #B03E3B;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.check input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--rose-dark);
+  flex-shrink: 0;
+}
+
+.check a {
+  color: var(--rose-dark);
+}
+
+/* Campo invisível para pegar robôs */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 28px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #fff;
+  background: var(--rose);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  z-index: -1;
+  transition: left 0.7s ease;
+}
+
+.btn-submit:hover:not(:disabled)::before {
+  left: 130%;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--rose-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(184, 115, 115, 0.3);
+}
+
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-alert {
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.form-alert.error {
+  background: #FCEDEC;
+  color: #8E302D;
+  border: 1px solid #F3CFCD;
+}
+
+.form-alert a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.form-success {
+  padding: 44px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-success .ok-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8F5EE;
+  color: #2F8A5E;
+}
+
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 6px 0 0;
+}
+
+.form-success p {
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+.form-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #a39596;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-body {
+    padding: 22px 18px;
+  }
+}
