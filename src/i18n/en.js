@@ -59,6 +59,7 @@ export default {
     title: 'Published projects',
     lead: 'They are all live. Click any of them to open the real thing.',
     landing: 'Landing pages',
+    stores: 'Online stores',
     sites: 'Websites and systems',
     open: 'Open',
     openAria: '{title} ({category}): open the website in a new tab',
@@ -71,6 +72,7 @@ export default {
       sorriso: { category: 'Business website', title: 'Sorriso Pleno dental clinic' },
       office: { category: 'Web system', title: 'Task manager and AI text editor' },
       arco: { category: 'Business website', title: 'Arco dental clinic' },
+      sissi: { category: 'Online store · Nuvemshop', title: 'SISSI Semi Joias' },
     },
   },
 

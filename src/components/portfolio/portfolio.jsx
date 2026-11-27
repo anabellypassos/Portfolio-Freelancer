@@ -14,6 +14,8 @@ import imgClinica from '../../assets/projects/proj-arco.webp';
 import imgClinicaSm from '../../assets/projects/proj-arco-sm.webp';
 import imgDashboard from '../../assets/projects/proj-dashboard.webp';
 import imgDashboardSm from '../../assets/projects/proj-dashboard-sm.webp';
+import imgSissi from '../../assets/projects/proj-sissi.webp';
+import imgSissiSm from '../../assets/projects/proj-sissi-sm.webp';
 import { useI18n } from '../../i18n/index.jsx';
 import './portfolio.css';
 
@@ -29,6 +31,16 @@ const projectLandingPage = [
     image: imgNutricionista,
     imageSm: imgNutricionistaSm,
     link: 'https://landing-page-nutricionista-nu.vercel.app/',
+  },
+];
+
+// Lojas virtuais feitas na Nuvemshop (publicadas com autorização das clientes)
+const projectStores = [
+  {
+    key: 'sissi',
+    image: imgSissi,
+    imageSm: imgSissiSm,
+    link: 'https://sissi12.lojavirtualnuvem.com.br/',
   },
 ];
 
@@ -133,6 +145,15 @@ const Portfolio = () => {
       <div className="projects-grid">
         {projectLandingPage.map((project) => (
           <ProjectCard project={project} key={project.link} />
+        ))}
+      </div>
+
+      <h3 className="portfolio-group">
+        {t('portfolio.stores')} <span className="portfolio-count">{projectStores.length}</span>
+      </h3>
+      <div className="projects-grid">
+        {projectStores.map((project) => (
+          <ProjectCard project={project} featured key={project.link} />
         ))}
       </div>
 
