@@ -1,9 +1,10 @@
 .terminal {
   width: 100%;
-  max-width: 400px;
-  background: #2B2224;
-  border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(46, 37, 38, 0.28);
+  max-width: 480px;
+  background: var(--night);
+  border: 1px solid #2E2934;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px -20px rgba(31, 27, 36, 0.45);
   overflow: hidden;
   font-family: var(--font-mono);
   text-align: left;
@@ -13,9 +14,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
-  background: #362B2D;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 11px 14px;
+  border-bottom: 1px solid #2E2934;
 }
 
 .terminal-dots {
@@ -24,49 +24,47 @@
 }
 
 .terminal-dots i {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #E59A9A;
+  background: #3B3542;
 }
 
-.terminal-dots i:nth-child(2) { background: #EBC48E; }
-.terminal-dots i:nth-child(3) { background: #9DCBA8; }
-
 .terminal-title {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: #8C8693;
 }
 
 .terminal-body {
-  padding: 16px 18px 20px;
-  font-size: 0.78rem;
-  line-height: 1.75;
-  min-height: 196px;
+  padding: 18px 20px 22px;
+  font-size: 0.84rem;
+  line-height: 1.8;
+  min-height: 270px;
 }
 
 .t-line {
-  color: #F6EDEC;
+  color: #F1EEF4;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .t-prompt {
-  color: #E8A3A3;
+  color: #E58FA8;
 }
 
 .t-out {
-  color: #BFAEAE;
+  color: #A9A2B1;
   margin-bottom: 6px;
 }
 
 .t-caret {
   display: inline-block;
-  width: 7px;
-  height: 1em;
+  width: 8px;
+  height: 1.05em;
   margin-left: 2px;
-  vertical-align: -2px;
-  background: #E8A3A3;
+  vertical-align: -3px;
+  background: #E58FA8;
   animation: caretBlink 1s steps(1) infinite;
 }
 

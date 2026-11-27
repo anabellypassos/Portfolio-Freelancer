@@ -1,33 +1,15 @@
 import React from 'react';
+import { useI18n } from '../../i18n/index.jsx';
 import './TechStack.css';
 
-// Edite a lista com as ferramentas que você usa no dia a dia
-const stack = [
-  'React',
-  'TypeScript',
-  'JavaScript',
-  'Node.js',
-  'Python',
-  'Flutter',
-  'React Native',
-  'Vite',
-  'Banco de dados',
-  'Figma',
-  'UI · UX',
-  'Framer Motion',
-  'APIs REST',
-  'SEO técnico',
-  'Vercel',
-  'Git',
-];
-
-// A lista é repetida 4x e a faixa anda metade do caminho:
+// A lista de ferramentas fica nos dicionários (src/i18n), em "stack.items".
+// Ela é repetida 4x e a faixa anda metade do caminho:
 // assim o loop é contínuo, sem "pulo", mesmo em telas bem largas.
 const COPIES = 4;
 
-const Row = ({ hidden }) => (
+const Row = ({ items, hidden }) => (
   <ul className="stack-row" aria-hidden={hidden || undefined}>
-    {stack.map((item) => (
+    {items.map((item) => (
       <li key={item}>
         <span className="stack-bullet" aria-hidden="true" />
         {item}
@@ -36,17 +18,21 @@ const Row = ({ hidden }) => (
   </ul>
 );
 
-const TechStack = () => (
-  <section className="stack-strip" aria-label="Tecnologias que uso">
-    <span className="stack-label">// stack</span>
-    <div className="stack-viewport">
-      <div className="stack-track">
-        {Array.from({ length: COPIES }, (_, i) => (
-          <Row key={i} hidden={i > 0} />
-        ))}
+const TechStack = () => {
+  const { t } = useI18n();
+  const items = t('stack.items');
+  return (
+    <section className="stack-strip" aria-label={t('stack.aria')}>
+      <span className="stack-label">{t('stack.label')}</span>
+      <div className="stack-viewport">
+        <div className="stack-track">
+          {Array.from({ length: COPIES }, (_, i) => (
+            <Row key={i} items={items} hidden={i > 0} />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default TechStack;

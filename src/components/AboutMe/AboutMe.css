@@ -1,171 +1,82 @@
 .about-section {
-  padding: 100px 20px;
-  background-color: #fffaf9; /* Tom bege/rosado claro */
-  overflow: hidden;
+  padding: 112px var(--gutter);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
 
 .about-container {
-  max-width: 1200px;
+  max-width: var(--wrap);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.2fr; /* Imagem menor que o texto */
-  gap: 80px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 7vw, 96px);
   align-items: center;
-}
-
-/* ESTILO DA IMAGEM */
-.about-image-container {
-  position: relative;
-}
-
-.about-image {
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  display: block;
-  z-index: 2;
-  position: relative;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-}
-
-/* Decoração atrás da imagem */
-.image-decorator {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 100px;
-  height: 100px;
-  background-color: #fce7f3;
-  border-radius: 20px;
-  z-index: 1;
-}
-
-/* Terminal sobreposto ao canto da foto */
-.about-terminal {
-  position: absolute;
-  right: -40px;
-  bottom: -50px;
-  width: 78%;
-  z-index: 3;
-}
-
-/* CONTEÚDO DE TEXTO */
-.about-header h2 {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  color: #2d2d2d;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.sparkle-icon {
-  color: #E29E9E; /* Rosa destaque */
 }
 
 .about-subtitle {
-    font-family: var(--font-body);
-  font-size: 1.2rem;
-  color: #444;
+  margin: 0 0 28px;
+  font-size: 1.18rem;
   font-weight: 500;
-  margin-bottom: 30px;
+  color: var(--ink);
 }
 
 .about-text p {
-        font-family: var(--font-body);
-
-  color: #666;
-  line-height: 1.8;
-  margin-bottom: 20px;
-  font-size: 1rem;
+  max-width: 36rem;
+  margin: 0 0 16px;
+  font-size: 1.04rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
 }
 
-/* GRID DE CARDS */
-.about-features-grid {
+.about-features {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 40px;
+  gap: 0 28px;
+  max-width: 36rem;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
 }
 
-.feature-mini-card {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 15px;
+.about-features li {
   display: flex;
   align-items: center;
-  gap: 15px;
-  border: 1px solid #fce7f3;
-  transition: all 0.3s ease;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.96rem;
+  font-weight: 500;
 }
 
-.feature-mini-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(219, 39, 119, 0.05);
+.about-features svg {
+  flex-shrink: 0;
+  color: var(--rose);
 }
 
-.feature-icon-wrapper {
-  background-color: #fff1f2;
-  color: #E29E9E;
-  padding: 10px;
-  border-radius: 10px;
+.about-terminal {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
-.feature-mini-card span {
-        font-family: var(--font-body);
+@media (max-width: 960px) {
+  .about-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
 
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #333;
-  line-height: 1.2;
-}
-
-/* RESPONSIVIDADE */
-@media (max-width: 1024px) {
   .about-container {
     grid-template-columns: 1fr;
-    gap: 50px;
-    text-align: center;
-  }
-
-  .about-header h2 {
-  font-family: var(--font-display);
-    justify-content: center;
-  }
-
-  .about-image {
-    max-width: 450px;
-    margin: 0 auto;
-  }
-
-  .about-image-container {
-    max-width: 450px;
-    margin: 0 auto;
+    gap: 48px;
   }
 
   .about-terminal {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    margin: -60px auto 0;
-    padding: 0 16px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .about-features-grid {
-    max-width: 500px;
-    margin: 40px auto 0;
+    justify-content: flex-start;
   }
 }
 
-@media (max-width: 480px) {
-  .about-features-grid {
+@media (max-width: 520px) {
+  .about-features {
     grid-template-columns: 1fr;
   }
 }

@@ -1,182 +1,130 @@
 .process-section {
-    padding: 100px 20px;
-    background-color: #fffaf9;
-    /* Fundo levemente rosado como na imagem */
-    position: relative;
+  padding: 112px var(--gutter);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
 }
 
 .process-container {
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.process-header {
-    text-align: center;
-    margin-bottom: 80px;
-}
-
-.process-header h2 {
-    font-family: var(--font-display);
-    font-size: 2.8rem;
-    color: #1a1a1a;
-    margin-bottom: 15px;
-}
-
-.process-header p {
-    font-family: var(--font-body);
-    font-size: 1.1rem;
-    color: #666;
-    font-weight: 300;
+  max-width: var(--wrap);
+  margin: 0 auto;
 }
 
 .process-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    /* 5 colunas */
-    gap: 30px;
-    position: relative;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-/* Linha pontilhada conectando os passos */
+/* Linha que liga as etapas */
 .process-line {
-    position: absolute;
-    top: 50px;
-    /* Alinhado ao centro dos círculos */
-    left: 10%;
-    right: 10%;
-    height: 2px;
-    border-top: 2px dotted #f3c2cf;
-    z-index: 1;
+  position: absolute;
+  top: 17px;
+  left: 0;
+  /* termina no último marcador */
+  right: calc((100% - 4 * 32px) / 5 - 24px);
+  height: 1px;
+  background: var(--line-strong);
 }
 
 .process-line-fill {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -2px;
-    height: 2px;
-    background: linear-gradient(90deg, #E29E9E, #B87373);
-    transform-origin: left center;
-    display: block;
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: var(--rose);
+  transform-origin: left center;
 }
 
 .process-step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-    /* Fica acima da linha */
+  position: relative;
+  padding-right: 8px;
 }
 
-.icon-container {
-    position: relative;
-    margin-bottom: 25px;
+.step-node {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: border-color 0.3s ease var(--d), color 0.3s ease var(--d), background-color 0.3s ease var(--d);
 }
 
-.icon-circle {
-    width: 100px;
-    height: 100px;
-    background-color: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #E29E9E;
-    /* Rosa escuro dos ícones */
-    box-shadow: 0 15px 35px rgba(219, 39, 119, 0.1);
-    border: 1px solid #fce7f3;
-    transition: all 0.3s ease;
-}
-
-.icon-circle {
-    position: relative;
-}
-
-/* Pulso que acende cada etapa em sequência, acompanhando a linha */
-.icon-circle::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: 50%;
-    border: 2px solid #E29E9E;
-    opacity: 0;
-}
-
-.process-grid.lit .icon-circle {
-    border-color: #E29E9E;
-    transition: border-color 0.4s ease var(--d), box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.process-grid.lit .icon-circle::after {
-    animation: stepPing 1.3s ease-out var(--d) 1 both;
-}
-
-@keyframes stepPing {
-    0% { transform: scale(1); opacity: 0.9; }
-    100% { transform: scale(1.45); opacity: 0; }
-}
-
-.process-step:hover .icon-circle {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(219, 39, 119, 0.15);
-    border-color: #E29E9E;
-}
-
-.step-badge {
-    font-family: var(--font-mono);
-    position: absolute;
-    top: 0;
-    right: -5px;
-    background-color: #E29E9E;
-    color: #fff;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    font-size: 12px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 4px solid #fffaf9;
-    /* Cor do fundo para dar efeito de recorte */
+.process-grid.lit .step-node {
+  border-color: var(--rose);
+  background: var(--rose);
+  color: #fff;
 }
 
 .step-title {
-    font-family: var(--font-body);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #1a1a1a;
-    margin-bottom: 12px;
+  margin: 24px 0 8px;
+  font-size: 1.12rem;
+  font-weight: 600;
 }
 
 .step-description {
-    margin: 0 auto;
-    font-size: 0.95rem;
-    color: #555;
-    line-height: 1.6;
-    max-width: 200px;
-    font-family: var(--font-body);
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 1024px) {
-    .process-grid {
-        grid-template-columns: repeat(3, 1fr);
-        /* 3 colunas no tablet */
-        gap: 50px;
-    }
+/* Em telas menores vira uma lista vertical, com a linha na lateral */
+@media (max-width: 960px) {
+  .process-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
 
-    .process-line {
-        display: none;
-        /* Esconde a linha quando o grid quebra */
-    }
-}
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 
-@media (max-width: 640px) {
-    .process-grid {
-        grid-template-columns: 1fr;
-        /* 1 coluna no celular */
-    }
+  .process-line {
+    top: 0;
+    bottom: 0;
+    left: 27px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .process-line-fill {
+    transform-origin: top center;
+    transform: none !important;
+  }
+
+  .process-step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 18px;
+    padding: 0 0 32px;
+  }
+
+  .process-step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step-node {
+    grid-row: span 2;
+    justify-self: center;
+    background: var(--rose);
+    border-color: var(--rose);
+    color: #fff;
+  }
+
+  .step-title {
+    margin: 4px 0 6px;
+  }
 }

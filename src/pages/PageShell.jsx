@@ -26,10 +26,10 @@ const PageShell = ({ title, noindex = false, children }) => {
     <div className="page-shell">
       <header className="page-header">
         <a href="/" className="page-logo" aria-label="Anabelly Passos, página inicial">
-          <span className="logo-mark">AP</span>
+          <span className="logo-mark" aria-hidden="true">AP</span>
           <span className="logo-words">
-            <strong>ANABELLY PASSOS</strong>
-            <small>SITES | SISTEMAS | UI · UX</small>
+            <strong>Anabelly Passos</strong>
+            <small>Sites, sistemas e UI/UX</small>
           </span>
         </a>
         <a href="/" className="page-back">
@@ -38,7 +38,7 @@ const PageShell = ({ title, noindex = false, children }) => {
       </header>
       <main className="page-main">{children}</main>
       <footer className="page-footer">
-        © {new Date().getFullYear()} Anabelly Passos · <a href="/privacidade">Privacidade</a>
+        © {new Date().getFullYear()} Anabelly Passos. <a href="/privacidade">Privacidade</a>
       </footer>
     </div>
   );

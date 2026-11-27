@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Quote, Star, ArrowUpRight, PenLine } from 'lucide-react';
 import { staticReviews } from '../../data/testimonials';
 import { SITE } from '../../config/site';
+import { useI18n } from '../../i18n/index.jsx';
 import './Reviews.css';
-import Scramble from '../Scramble/Scramble.jsx';
 
-const Stars = ({ value, size = 16 }) => (
-  <span className="rv-stars" role="img" aria-label={`${value} de 5 estrelas`}>
+const Stars = ({ value, size = 16, label }) => (
+  <span className="rv-stars" role="img" aria-label={label}>
     {[1, 2, 3, 4, 5].map((n) => (
       <Star key={n} size={size} className={n <= Math.round(value) ? 'on' : ''} aria-hidden="true" />
     ))}
@@ -47,6 +46,7 @@ function normalize(data) {
 }
 
 const Reviews = () => {
+  const { t, locale } = useI18n();
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -64,52 +64,40 @@ const Reviews = () => {
   return (
     <section className="reviews-section" id="avaliacoes">
       <div className="reviews-container">
-        <motion.div
-          className="reviews-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="eyebrow"><Scramble text="avaliações" /></span>
-          <h2>O que dizem meus clientes</h2>
+        <div className="reviews-header">
+          <div className="section-head">
+            <h2>{t('reviews.title')}</h2>
+            <p>{t('reviews.lead')}</p>
+          </div>
 
           <div className="reviews-summary">
             {google?.rating && (
               <a className="rv-chip" href={google.url || undefined} target="_blank" rel="noopener noreferrer">
-                <strong>{google.rating.toFixed(1).replace('.', ',')}</strong>
-                <Stars value={google.rating} size={14} />
-                <span>{google.total} no Google</span>
+                <strong>{google.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
+                <Stars value={google.rating} size={14} label={t('reviews.stars', { n: google.rating })} />
+                <span>{t('reviews.onGoogle', { n: google.total })}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
             {SITE.freelas99 && (
               <a className="rv-chip" href={SITE.freelas99} target="_blank" rel="noopener noreferrer">
-                <span>Perfil no 99Freelas</span>
+                <span>{t('reviews.profile99')}</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             )}
             <a className="rv-cta" href="/avaliar">
-              <PenLine size={16} aria-hidden="true" /> Já trabalhou comigo? Avalie
+              <PenLine size={16} aria-hidden="true" /> {t('reviews.cta')}
             </a>
           </div>
-        </motion.div>
+        </div>
 
         <div className="reviews-grid">
-          {reviews.map((r, index) => (
-            <motion.figure
-              className="review-card"
-              key={r.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (index % 3) * 0.15, duration: 0.6 }}
-            >
+          {reviews.map((r) => (
+            <figure className="review-card" key={r.id}>
               <div className="rv-top">
-                <Quote size={26} className="rv-quote" aria-hidden="true" />
-                <span className={`rv-source rv-source-${r.source.toLowerCase()}`}>via {r.source}</span>
+                {r.rating ? <Stars value={r.rating} label={t('reviews.stars', { n: r.rating })} /> : <Quote size={20} className="rv-quote" aria-hidden="true" />}
+                <span className={`rv-source rv-source-${r.source.toLowerCase()}`}>{t('reviews.via', { source: r.source })}</span>
               </div>
-              {r.rating ? <Stars value={r.rating} /> : null}
               <blockquote className="review-text">“{r.text}”</blockquote>
               <figcaption className="client-info">
                 {r.photo ? (
@@ -126,12 +114,12 @@ const Reviews = () => {
                   {r.project && <span className="client-role">{r.project}</span>}
                 </span>
               </figcaption>
-            </motion.figure>
+            </figure>
           ))}
         </div>
 
         {google?.reviews?.length > 0 && (
-          <p className="rv-attribution">Avaliações do Google exibidas a partir do Google Maps.</p>
+          <p className="rv-attribution">{t('reviews.attribution')}</p>
         )}
       </div>
     </section>

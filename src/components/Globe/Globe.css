@@ -1,0 +1,189 @@
+.globe-section {
+  padding: 112px var(--gutter);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.globe-container {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    'head globe'
+    'copy globe';
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 6vw, 80px);
+}
+
+.globe-head { grid-area: head; align-self: end; }
+.globe-copy { grid-area: copy; }
+.globe-figure { grid-area: globe; align-self: center; }
+
+.globe-lead {
+  max-width: 32rem;
+  margin: 0 0 28px;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.globe-points {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  max-width: 32rem;
+  border-top: 1px solid var(--line);
+}
+
+.globe-points li {
+  position: relative;
+  padding: 13px 0 13px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+/* marcador: o mesmo ponto rosa de Salvador no globo */
+.globe-points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+  translate: 0 -50%;
+}
+
+/* Relógios: Salvador e o horário de quem está vendo */
+.globe-clock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.globe-clock > div {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 220px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.globe-clock dt {
+  font-size: 0.82rem;
+  color: var(--ink-mute);
+}
+
+.globe-clock dd {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.globe-clock small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* ---- Globo ---- */
+.globe-figure {
+  margin: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.globe-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.globe-canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 50%;
+}
+
+.globe-canvas:active {
+  cursor: grabbing;
+}
+
+.globe-canvas:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 6px;
+}
+
+.globe-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.globe-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -34px 0 0 10px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.globe-label.is-home {
+  background: var(--rose);
+}
+
+.globe-label:not(.is-home):not(.is-you) {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.globe-figure figcaption {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 960px) {
+  .globe-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  .globe-container {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'head' 'globe' 'copy';
+    grid-template-rows: auto;
+    row-gap: 32px;
+  }
+
+  .globe-figure {
+    max-width: 520px;
+  }
+}

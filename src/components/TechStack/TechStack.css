@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 18px 5%;
-  background: #fff;
+  padding: 16px var(--gutter);
+  background: var(--surface);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
@@ -11,9 +11,9 @@
 
 .stack-label {
   flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--rose-dark);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
   padding-right: 24px;
   border-right: 1px solid var(--line);
 }
@@ -21,14 +21,14 @@
 .stack-viewport {
   flex: 1;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
 .stack-track {
   display: flex;
   width: max-content;
-  animation: stackScroll 60s linear infinite;
+  animation: stackScroll 70s linear infinite;
   will-change: transform;
 }
 
@@ -38,8 +38,8 @@
 
 .stack-row {
   display: flex;
-  gap: 40px;
-  padding: 0 20px;
+  gap: 36px;
+  padding: 0 18px;
   margin: 0;
   list-style: none;
 }
@@ -47,19 +47,18 @@
 .stack-row li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  gap: 36px;
+  font-size: 0.92rem;
   color: var(--ink-soft);
   white-space: nowrap;
 }
 
+/* Separador fino entre os itens */
 .stack-bullet {
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--rose);
-  transform: rotate(45deg);
+  order: 2;
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
 }
 
 @keyframes stackScroll {
@@ -73,19 +72,16 @@
     display: none;
   }
 
-  .stack-row {
-    gap: 28px;
-  }
-
+  .stack-row,
   .stack-row li {
-    font-size: 0.8rem;
+    gap: 24px;
   }
 }
 
 /* Mesmo com "menos animações" ligado no sistema, a faixa continua passando, só que mais devagar */
 @media (prefers-reduced-motion: reduce) {
   .stack-track {
-    animation-duration: 120s !important;
+    animation-duration: 140s !important;
     animation-iteration-count: infinite !important;
   }
 }

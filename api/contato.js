@@ -4,7 +4,9 @@ import {
   rateLimit, hasEmail, sendEmail, emailLayout, esc,
 } from './_lib/util.js';
 
-const TIPOS = ['Site institucional', 'Landing page', 'Loja virtual', 'Sistema web', 'UI/UX design', 'Outro'];
+const TIPOS = ['Site institucional', 'Landing page', 'Loja virtual', 'Sistema web', 'Aplicativo', 'UI/UX design', 'Outro'];
+// Idioma em que a pessoa usou o site (para você saber em qual idioma responder)
+const IDIOMAS = { pt: 'Português', en: 'Inglês', es: 'Espanhol' };
 const ORCAMENTOS = ['Ainda não sei', 'Até R$ 1.500', 'R$ 1.500 a R$ 3.000', 'R$ 3.000 a R$ 6.000', 'Acima de R$ 6.000'];
 
 export default async function handler(req, res) {
@@ -24,6 +26,7 @@ export default async function handler(req, res) {
   const tipo = clean(body.tipo, 40);
   const orcamento = clean(body.orcamento ?? '', 40);
   const mensagem = clean(body.mensagem, 2000);
+  const idioma = IDIOMAS[body.idioma] || IDIOMAS.pt;
 
   const errors = {};
   if (!nome || nome.length < 2) errors.nome = 'Informe seu nome.';
@@ -49,7 +52,7 @@ export default async function handler(req, res) {
 
   try {
     await sendEmail({
-      subject: `Novo orçamento: ${tipo} — ${nome}`,
+      subject: `${idioma !== IDIOMAS.pt ? `[${idioma}] ` : ''}Novo orçamento: ${tipo} — ${nome}`,
       replyTo: email,
       html: emailLayout(
         'Novo pedido de orçamento pelo site',
@@ -58,6 +61,7 @@ export default async function handler(req, res) {
           row('WhatsApp', whatsapp) +
           row('Tipo de projeto', tipo) +
           row('Orçamento', orcamento) +
+          row('Idioma do site', idioma) +
           `<p style="margin:16px 0 6px"><strong>Mensagem:</strong></p>
            <div style="white-space:pre-wrap;background:#FFFAF9;border:1px solid #F1DADA;border-radius:8px;padding:12px">${esc(mensagem)}</div>
            <p style="margin-top:18px;font-size:13px;color:#6B5D5E">Responda este e-mail para falar direto com ${esc(nome)}.</p>`,

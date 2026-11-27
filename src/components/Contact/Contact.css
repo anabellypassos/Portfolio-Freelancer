@@ -1,52 +1,43 @@
+/* Faixa escura de fechamento: o formulário aparece como uma janela clara sobre ela */
 .contact-section {
   position: relative;
-  padding: 110px 5%;
-  background: #fff;
-  overflow: hidden;
-}
-
-/* Malha de pontos no canto, mesma linguagem do topo */
-.contact-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(184, 115, 115, 0.16) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(ellipse 45% 60% at 0% 50%, #000 20%, transparent 70%);
-  mask-image: radial-gradient(ellipse 45% 60% at 0% 50%, #000 20%, transparent 70%);
-  pointer-events: none;
+  padding: 112px var(--gutter);
+  background: var(--night);
+  color: #F1EEF4;
 }
 
 .contact-container {
-  position: relative;
-  max-width: 1200px;
+  max-width: var(--wrap);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 70px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 88px);
   align-items: start;
 }
 
 .contact-intro h2 {
-  font-size: clamp(2.1rem, 4vw, 2.8rem);
-  line-height: 1.15;
-  color: #1a1a1a;
+  color: #fff;
   margin: 0 0 18px;
+  max-width: 14ch;
 }
 
 .contact-intro > p {
-  color: var(--ink-soft);
-  line-height: 1.75;
-  margin: 0 0 34px;
-  max-width: 440px;
+  color: #B9B2C1;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  margin: 0 0 36px;
+  max-width: 30rem;
 }
 
 .contact-channels {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  gap: 12px;
+  border-top: 1px solid #36303D;
+}
+
+.contact-channels li {
+  border-bottom: 1px solid #36303D;
 }
 
 .contact-channels a,
@@ -54,44 +45,45 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  padding: 14px 4px;
   text-decoration: none;
-  color: var(--ink);
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid transparent;
-  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+  color: #F1EEF4;
+  transition: color 0.2s ease;
 }
 
 .contact-channels a:hover {
-  background: var(--rose-50);
-  border-color: var(--line);
-  transform: translateX(4px);
+  color: #fff;
+}
+
+.contact-channels a:hover .ch-icon {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
 }
 
 .contact-channels small {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--rose-dark);
-  margin-bottom: 2px;
+  font-size: 0.8rem;
+  color: #8C8693;
+  margin-bottom: 1px;
 }
 
 .ch-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--rose-100);
-  color: var(--rose-dark);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #3B3542;
+  color: #E58FA8;
   flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-link {
   background: none;
   border: 0;
-  color: var(--rose-dark);
+  color: var(--rose);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -99,24 +91,20 @@
   margin-top: 8px;
 }
 
+.contact-section .form-window {
+  color: var(--ink);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+  border-color: transparent;
+}
+
 @media (max-width: 960px) {
+  .contact-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
   .contact-container {
     grid-template-columns: 1fr;
     gap: 48px;
-  }
-
-  .contact-intro {
-    text-align: center;
-  }
-
-  .contact-intro > p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .contact-channels {
-    max-width: 420px;
-    margin: 0 auto;
-    text-align: left;
   }
 }

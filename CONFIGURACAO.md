@@ -110,3 +110,20 @@ Estes arquivos não são mais usados (foram trocados por versões em WebP, até 
 - `src/assets/imgAbout/` e `src/assets/imag-projects/`
 - `src/components/Testimonials/` (substituído por `Reviews`)
 - No `package.json`, as dependências `swiper` e `sass` não são mais usadas: `npm uninstall swiper sass`
+
+## Idiomas (português, inglês e espanhol)
+
+O site tem três endereços, um por idioma. Isso é o que o Google recomenda para sites em mais de um idioma:
+
+| Idioma | Endereço | Textos da página | Título, descrição e dados para o Google |
+|---|---|---|---|
+| Português | `/` | `src/i18n/pt.js` | `index.html` |
+| Inglês | `/en` | `src/i18n/en.js` | `en/index.html` |
+| Espanhol | `/es` | `src/i18n/es.js` | `es/index.html` |
+
+- **Para mudar um texto:** edite o mesmo item nos três arquivos de `src/i18n`. Todos têm a mesma estrutura.
+- **Para mudar título ou descrição no Google:** edite o `<title>` e a `description` do HTML do idioma. Mude também `og:title`/`og:description` (pré-visualização no WhatsApp/LinkedIn) e o bloco `application/ld+json`.
+- **Para cada idioma ser indexado:** os três HTML apontam uns para os outros com `<link rel="alternate" hreflang="...">`. O `public/sitemap.xml` lista as três versões. Depois de publicar, reenvie o sitemap no Google Search Console.
+- **Imagens de compartilhamento:** `public/og-image.jpg` (PT), `og-image-en.jpg` e `og-image-es.jpg`.
+- **E-mails do formulário:** quando alguém usa o site em inglês ou espanhol, o assunto chega com `[Inglês]` ou `[Espanhol]`. No corpo vem a linha "Idioma do site".
+- As páginas `/avaliar` e `/privacidade` continuam só em português.

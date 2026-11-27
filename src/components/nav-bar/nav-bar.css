@@ -1,192 +1,260 @@
 .nav-bar-header {
-    background: rgba(255, 255, 255, 0.95);
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    padding: 20px 0;
-    transition: all 0.4s ease;
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  background: rgba(245, 244, 247, 0.86);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .nav-bar-header.scrolled {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 12px 0;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--line);
 }
 
 .nav-bar-container {
-      background: rgba(255, 255, 255, 0.95);
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 5%;
+  max-width: var(--wrap);
+  height: 68px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
-/* ... LOGO E LINKS IGUAIS ... */
+/* Logo */
 .nav-bar-logo {
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  margin-right: auto;
 }
 
 .logo-icon {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    color: #B87373;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
 }
 
 .brand-name {
-    font-weight: 600;
-    font-size: 1rem;
-    color: #4A3B3B;
-    display: block;
+  font-weight: 600;
+  font-size: 0.98rem;
 }
 
 .brand-sub {
-    font-size: 0.6rem;
-    color: #8E7A7A;
-    letter-spacing: 1px;
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  white-space: nowrap;
 }
 
-.nav-bar-desktop {
-    display: flex;
+/* Com o menu completo na tela, o subtítulo do logo sai para dar espaço */
+@media (min-width: 1221px) and (max-width: 1480px) {
+  .brand-sub {
+    display: none;
+  }
 }
 
+/* Links */
 .nav-bar-links {
-    display: flex;
-    list-style: none;
-    gap: 20px;
+  display: flex;
+  list-style: none;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
 }
 
 .nav-bar-links a {
-    position: relative;
-    padding: 4px 0;
-    text-decoration: none;
-    color: #4A3B3B;
-    font-size: 0.9rem;
-    font-family: var(--font-body);
-    font-weight: 500;
+  position: relative;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 0;
+  transition: color 0.2s ease;
 }
 
-/* Sublinhado que "desenha" da esquerda pra direita */
+.nav-bar-links a:hover {
+  color: var(--ink);
+}
+
 .nav-bar-links a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 100%;
-    height: 2px;
-    background: #B87373;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 
 .nav-bar-links a:hover::after {
-    transform: scaleX(1);
+  transform: scaleX(1);
 }
 
 .btn-conversa {
-    background: #E29E9E;
-    color: white !important;
-    padding: 10px 22px;
-    border-radius: 50px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-body);
-    font-size: 0.9rem;
-    transition: background 0.3s, transform 0.3s;
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
 .btn-conversa:hover {
-    background: #B87373;
-    transform: translateY(-2px);
+  background: var(--rose);
 }
 
-/* --- BOTÃO HAMBÚRGUER CORRIGIDO --- */
+/* Ferramentas da direita: idioma + botão */
+.nav-bar-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* Seletor de idioma */
+.lang-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.lang-switch a {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-mute);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lang-switch a:hover {
+  color: var(--ink);
+}
+
+.lang-switch a[aria-current='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Botão do menu (celular) */
 .nav-bar-hamburger {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #4A3B3B;
-    z-index: 1100;
-    position: relative;
-    transition: 0.3s;
+  display: none;
+  background: none;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--ink);
+  z-index: 1100;
+  position: relative;
 }
 
-.nav-bar-hamburger:hover {
-    color: #B87373;
-}
-
-/* --- MENU MOBILE CORRIGIDO --- */
+/* Menu do celular */
 .nav-bar-mobile {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 100%;
-    height: 100vh;
-    background: #ffffff;
-    z-index: 1050;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 32px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.35s;
 }
 
 .nav-bar-mobile.open {
-    right: 0;
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-bar-mobile ul {
-    list-style: none;
-    text-align: center;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  border-top: 1px solid var(--line);
 }
 
-.nav-bar-mobile ul {
-    padding: 0;
+.nav-bar-mobile li {
+  border-bottom: 1px solid var(--line);
 }
 
-.nav-bar-mobile ul li {
-    margin: 26px 0;
+.nav-bar-mobile li a {
+  display: block;
+  padding: 16px 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.nav-bar-mobile .mobile-cta a {
-    display: inline-flex;
-    margin-top: 10px;
+.nav-bar-mobile .mobile-cta {
+  width: 100%;
 }
 
-.nav-bar-mobile ul li a {
-  
-    font-size: 1.2rem;
-    text-decoration: none;
-    color: #4A3B3B;
-    font-family: var(--font-body);
+
+@media (max-width: 1320px) {
+  .nav-bar-links {
+    gap: 16px;
+  }
 }
 
-/* --- RESPONSIVIDADE --- */
-@media (max-width: 1100px) {
-    .nav-bar-links {
-        gap: 14px;
-    }
+@media (max-width: 1220px) {
+  .nav-bar-desktop,
+  .nav-bar-tools .btn-conversa {
+    display: none;
+  }
+
+  /* o seletor de idioma continua visível ao lado do botão do menu */
+  .nav-bar-container {
+    gap: 12px;
+  }
+
+  .nav-bar-hamburger {
+    display: block;
+  }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 420px) {
+  .brand-sub {
+    display: none;
+  }
 
-    .nav-bar-desktop,
-    .nav-bar-cta {
-        display: none;
-
-    }
-
-    .nav-bar-hamburger {
-        display: block;
-    }
+  .lang-switch a {
+    padding: 4px 6px;
+  }
 }

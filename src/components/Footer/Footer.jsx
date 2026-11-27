@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { whatsappLink, SITE } from '../../config/site';
+import { useI18n } from '../../i18n/index.jsx';
 import './Footer.css';
 
 // Componente Interno de Ícones (SVGs Puros)
@@ -24,60 +24,30 @@ const Icons = {
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { t } = useI18n();
+  const wa = whatsappLink(t('site.whatsappMsg'));
 
   return (
     <footer className="main-footer">
       
-      {/* SEÇÃO CTA (CALL TO ACTION) */}
-      <section className="cta-section">
-        <div className="cta-container">
-          <motion.div 
-            className="cta-text"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2>Pronto para transformar sua ideia em um projeto de sucesso?</h2>
-            <p>Vamos conversar sobre o seu projeto!</p>
-          </motion.div>
-
-          <motion.div 
-            className="cta-buttons"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-              <Icons.WhatsApp />
-              Falar no WhatsApp
-            </a>
-            <a href="#contato" className="btn-projects">
-              Pedir orçamento
-              <Icons.ArrowUpRight />
-            </a>
-          </motion.div>
-        </div>
-      </section>
-
       {/* RODAPÉ FINAL */}
       <div className="footer-bottom">
         <div className="footer-bottom-container">
           
           <div className="footer-logo-copy">
-            <span className="footer-logo">AP</span>
-            <p>© {currentYear} Anabelly Passos · Desenvolvedora de sites em Salvador, BA. Todos os direitos reservados.</p>
+            <span className="footer-logo" aria-hidden="true">AP</span>
+            <p>© {currentYear} Anabelly Passos. {t('footer.copy')}</p>
           </div>
 
-          <nav className="footer-nav">
-            <a href="#inicio">Início</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#portfolio">Portfólio</a>
-            <a href="#about">Sobre mim</a>
-            <a href="#avaliacoes">Avaliações</a>
-            <a href="#contato">Contato</a>
-            <a href="/privacidade">Privacidade</a>
+          <nav className="footer-nav" aria-label={t('footer.nav')}>
+            <a href="#inicio">{t('nav.links.inicio')}</a>
+            <a href="#servicos">{t('nav.links.servicos')}</a>
+            <a href="#portfolio">{t('nav.links.portfolio')}</a>
+            <a href="#about">{t('nav.links.about')}</a>
+            <a href="#mundo">{t('nav.links.mundo')}</a>
+            <a href="#avaliacoes">{t('nav.links.avaliacoes')}</a>
+            <a href="#contato">{t('nav.links.contato')}</a>
+            <a href="/privacidade" hrefLang="pt-BR">{t('footer.privacy')}</a>
           </nav>
 
           <div className="footer-socials">
@@ -87,7 +57,7 @@ const Footer = () => {
             <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <Icons.Linkedin />
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <Icons.Phone />
             </a>
           </div>

@@ -1,20 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { useI18n } from '../../i18n/index.jsx';
 import './Terminal.css';
 
-// Edite as linhas à vontade: "cmd" é digitado, "out" aparece como resposta
-const LINES = [
-  { type: 'cmd', text: 'whoami' },
-  { type: 'out', text: 'Anabelly Passos — dev & designer UI · UX' },
-  { type: 'cmd', text: 'cat stack.txt' },
-  { type: 'out', text: 'React · Node.js · Figma · React Native' },
-  { type: 'cmd', text: 'echo $FOCO' },
-  { type: 'out', text: 'sites rápidos que viram clientes' },
-];
+// As linhas ficam em src/i18n ("terminal.lines"): "cmd" é digitado, "out" aparece como resposta
 
 const PROMPT = 'anabelly@salvador:~$';
 
 const Terminal = () => {
+  const { t } = useI18n();
+  const LINES = t('terminal.lines');
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const reduce = useReducedMotion();
@@ -41,7 +36,7 @@ const Terminal = () => {
       }, current.type === 'cmd' ? 350 : 650);
     }
     return () => clearTimeout(t);
-  }, [inView, reduce, line, chars]);
+  }, [inView, reduce, line, chars, LINES]);
 
   const done = line >= LINES.length;
 
@@ -49,12 +44,12 @@ const Terminal = () => {
     <div className="terminal" ref={ref}>
       <div className="terminal-bar">
         <span className="terminal-dots" aria-hidden="true"><i /><i /><i /></span>
-        <span className="terminal-title">zsh — anabelly</span>
+        <span className="terminal-title">{t('terminal.title')}</span>
       </div>
 
       {/* Texto completo para leitores de tela */}
       <p className="sr-only">
-        {LINES.map((l) => (l.type === 'cmd' ? `Comando: ${l.text}. ` : `Resposta: ${l.text}. `))}
+        {LINES.map((l) => `${l.type === 'cmd' ? t('terminal.srCmd') : t('terminal.srOut')}: ${l.text}. `)}
       </p>
 
       <div className="terminal-body" aria-hidden="true">

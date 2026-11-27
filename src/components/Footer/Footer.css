@@ -1,193 +1,95 @@
 .main-footer {
   width: 100%;
+  background: var(--night-2);
+  color: #B9B2C1;
 }
 
-/* ESTILO DA SEÇÃO CTA */
-.cta-section {
-  background-color: #fce7f3;
-  padding: 80px 20px;
-}
-
-.cta-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-}
-
-.cta-text h2 {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  color: #2d2d2d;
-  max-width: 500px;
-  line-height: 1.2;
-  margin-bottom: 15px;
-}
-
-.cta-text p {
-    font-family: var(--font-body);
-
-  color: #666;
-  font-size: 1.1rem;
-}
-
-.cta-buttons {
-  display: flex;
-  gap: 20px;
-}
-
-/* Botão WhatsApp */
-.btn-whatsapp {
-  background-color: #e094a4;
-  font-family: var(--font-body);
-  color: white;
-  padding: 16px 32px;
-  border-radius: 16px;
-  text-decoration: none;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.3s ease;
-}
-
-.btn-whatsapp:hover {
-  transform: translateY(-5px);
-  background-color: #d17d8f;
-  box-shadow: 0 10px 20px rgba(224, 148, 164, 0.3);
-}
-
-/* Botão Ver Projetos */
-.btn-projects {
-  font-family: var(--font-body);
-  border: 1px solid #e094a4;
-  color: #e094a4;
-  padding: 16px 32px;
-  border-radius: 16px;
-  text-decoration: none;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.3s ease;
-}
-
-.btn-projects:hover {
-  background-color: #e094a4;
-  color: white;
-  transform: translateY(-5px);
-}
-
-/* ESTILO DO RODAPÉ INFERIOR */
 .footer-bottom {
-  background-color: #d17d8f;
-  /* Rosa mais escuro/fechado do footer */
-  padding: 40px 20px;
-  color: white;
+  padding: 32px var(--gutter);
+  border-top: 1px solid #2A2530;
 }
 
 .footer-bottom-container {
-  max-width: 1200px;
+  max-width: var(--wrap);
   margin: 0 auto;
-  gap: 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px 40px;
+  flex-wrap: wrap;
 }
 
 .footer-logo-copy {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
 }
 
 .footer-logo {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: bold;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.78rem;
+  flex-shrink: 0;
 }
 
 .footer-logo-copy p {
-  max-width: 340px;
+  margin: 0;
+  font-size: 0.88rem;
   line-height: 1.5;
-    font-family: var(--font-body);
-  font-size: 0.85rem;
-  opacity: 0.9;
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 22px;
+  gap: 8px 22px;
 }
 
 .footer-nav a {
-  font-family: var(--font-body);
-  color: white;
+  color: #B9B2C1;
   text-decoration: none;
   font-size: 0.9rem;
-  opacity: 0.8;
-  transition: opacity 0.3s;
+  transition: color 0.2s ease;
 }
 
 .footer-nav a:hover {
-  opacity: 1;
+  color: #fff;
 }
 
 .footer-socials {
   display: flex;
-  gap: 20px;
+  gap: 8px;
 }
 
 .footer-socials a {
-  color: white;
-  transition: transform 0.3s;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid #36303D;
+  color: #D8D3DE;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .footer-socials a:hover {
-  transform: scale(1.2);
+  border-color: var(--rose);
+  color: #fff;
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 1024px) {
-  .cta-container {
-    flex-direction: column;
-    text-align: center;
-  }
+.footer-socials svg {
+  width: 18px;
+  height: 18px;
+}
 
-  .cta-text h2 {
-    max-width: 100%;
-  }
-
+@media (max-width: 860px) {
   .footer-bottom-container {
     flex-direction: column;
-    gap: 30px;
-    text-align: center;
-  }
-
-  .footer-logo-copy {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-
-@media (max-width: 640px) {
-  .cta-buttons {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .btn-whatsapp,
-  .btn-projects {
-    justify-content: center;
-  }
-
-  .footer-nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
+    align-items: flex-start;
   }
 }

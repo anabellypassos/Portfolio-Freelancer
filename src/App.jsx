@@ -5,10 +5,12 @@ import Services from './components/services/services';
 import Portfolio from './components/portfolio/portfolio';
 import WorkProcess from './components/Work/WorkProcess.jsx';
 import AboutMe from './components/AboutMe/AboutMe.jsx';
+import Globe from './components/Globe/Globe.jsx';
 import Reviews from './components/Reviews/Reviews.jsx';
 import Contact from './components/Contact/Contact.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress.jsx';
+import WhatsAppFloat from './components/WhatsAppFloat/WhatsAppFloat.jsx';
 import './App.css';
 
 function App() {
@@ -23,10 +25,12 @@ function App() {
         <Portfolio />
         <WorkProcess />
         <AboutMe />
+        <Globe />
         <Reviews />
         <Contact />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

@@ -1,61 +1,69 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import imgPsicologa from '../../assets/projects/proj-psicologa.webp';
+import imgPsicologaSm from '../../assets/projects/proj-psicologa-sm.webp';
 import imgNutricionista from '../../assets/projects/proj-nutricionista.webp';
+import imgNutricionistaSm from '../../assets/projects/proj-nutricionista-sm.webp';
 import imgAdvocacia from '../../assets/projects/proj-advocacia.webp';
+import imgAdvocaciaSm from '../../assets/projects/proj-advocacia-sm.webp';
 import imgDentista from '../../assets/projects/proj-sorriso.webp';
+import imgDentistaSm from '../../assets/projects/proj-sorriso-sm.webp';
 import imgOffice from '../../assets/projects/proj-office.webp';
+import imgOfficeSm from '../../assets/projects/proj-office-sm.webp';
 import imgClinica from '../../assets/projects/proj-arco.webp';
+import imgClinicaSm from '../../assets/projects/proj-arco-sm.webp';
 import imgDashboard from '../../assets/projects/proj-dashboard.webp';
+import imgDashboardSm from '../../assets/projects/proj-dashboard-sm.webp';
+import { useI18n } from '../../i18n/index.jsx';
 import './portfolio.css';
-import Scramble from '../Scramble/Scramble.jsx';
 
 const projectLandingPage = [
   {
+    key: 'psicologa',
     image: imgPsicologa,
-    category: 'Psicologia',
-    title: 'Landing Page Psicóloga',
+    imageSm: imgPsicologaSm,
     link: 'https://landingpage-psicologa-one.vercel.app/',
   },
   {
+    key: 'nutricionista',
     image: imgNutricionista,
-    category: 'Nutricionista',
-    title: 'Landing Page Nutricionista',
+    imageSm: imgNutricionistaSm,
     link: 'https://landing-page-nutricionista-nu.vercel.app/',
   },
 ];
 
+// Nome e categoria de cada projeto ficam em src/i18n ("portfolio.projects").
+// O primeiro item aparece em destaque, ocupando a linha inteira
 const projectsData = [
   {
+    key: 'dashboard',
+    image: imgDashboard,
+    imageSm: imgDashboardSm,
+    link: 'https://pulse-admin-whrw.vercel.app/',
+  },
+  {
+    key: 'advocacia',
     image: imgAdvocacia,
-    category: 'Site Institucional',
-    title: 'Advocacia',
+    imageSm: imgAdvocaciaSm,
     link: 'https://site-advocacia2.vercel.app/',
   },
   {
+    key: 'sorriso',
     image: imgDentista,
-    category: 'E-commerce',
-    title: 'Site Odontológico',
+    imageSm: imgDentistaSm,
     link: 'https://clinica-sorriso-sable.vercel.app/',
   },
   {
+    key: 'office',
     image: imgOffice,
-    category: 'Sistema Web',
-    title: 'Organizador de tarefas e editor de textos com IA',
+    imageSm: imgOfficeSm,
     link: 'https://office-magic.vercel.app/',
   },
   {
+    key: 'arco',
     image: imgClinica,
-    category: 'Site Institucional',
-    title: 'Clínica Odontológica',
+    imageSm: imgClinicaSm,
     link: 'https://arco-odontologia.vercel.app/',
-  },
-  {
-    image: imgDashboard,
-    category: 'Dashboard',
-    title: 'Dashboard Corporativo Real-time',
-    link: 'https://pulse-admin-whrw.vercel.app/',
   },
 ];
 
@@ -67,25 +75,17 @@ const hostOf = (url) => {
   }
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: (i) => ({ opacity: 1, y: 0, transition: { duration: 0.6, delay: i * 0.1 } }),
-};
-
-// Card em formato de "janela de navegador" mostrando o endereço real do projeto
-const ProjectCard = ({ project, index }) => (
-  <motion.a
-    className="project-card"
+// Card em formato de janela de navegador mostrando o endereço real do projeto
+const ProjectCard = ({ project: p, featured = false }) => {
+  const { t } = useI18n();
+  const project = { ...p, ...t(`portfolio.projects.${p.key}`) };
+  return (
+  <a
+    className={`project-card ${featured ? 'is-featured' : ''}`}
     href={project.link}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`${project.title} (${project.category}) — abrir o projeto em nova aba`}
-    custom={index}
-    variants={cardVariants}
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true, margin: '-60px' }}
-    whileHover={{ y: -6 }}
+    aria-label={t('portfolio.openAria', { title: project.title, category: project.category })}
   >
     <div className="browser-bar" aria-hidden="true">
       <span className="browser-dots"><i /><i /><i /></span>
@@ -94,59 +94,58 @@ const ProjectCard = ({ project, index }) => (
     <div className="project-thumb">
       <img
         src={project.image}
-        alt={`Prévia do projeto ${project.title}`}
+        srcSet={`${project.imageSm} 640w, ${project.image} 1280w`}
+        sizes={featured ? '(max-width: 760px) 100vw, 1200px' : '(max-width: 760px) 100vw, 600px'}
+        alt={t('portfolio.alt', { title: project.title })}
         className="project-image"
+        width="1280"
+        height="800"
         loading="lazy"
         decoding="async"
       />
-      <span className="project-live" aria-hidden="true">
-        Ver ao vivo <ArrowUpRight size={16} />
-      </span>
     </div>
     <div className="project-info">
-      <span className="project-category">{project.category}</span>
-      <h4 className="project-title">{project.title}</h4>
+      <div>
+        <span className="project-category">{project.category}</span>
+        <h4 className="project-title">{project.title}</h4>
+      </div>
+      <span className="project-open" aria-hidden="true">
+        {t('portfolio.open')} <ArrowUpRight size={16} />
+      </span>
     </div>
-  </motion.a>
-);
+  </a>
+  );
+};
 
 const Portfolio = () => {
+  const { t } = useI18n();
   return (
-    <section className="portfolio-section" id="portfolio">
-      <div className="portfolio-container">
-        <motion.div
-          className="portfolio-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <div>
-            <span className="eyebrow"><Scramble text="portfólio" /></span>
-            <h2>Projetos em destaque</h2>
-            <p>Alguns trabalhos que geraram resultados incríveis.</p>
-          </div>
-        </motion.div>
+  <section className="portfolio-section" id="portfolio">
+    <div className="portfolio-container">
+      <header className="section-head">
+        <h2>{t('portfolio.title')}</h2>
+        <p>{t('portfolio.lead')}</p>
+      </header>
 
-        <h3 className="portfolio-group">
-          Landing pages <span className="portfolio-count">{String(projectLandingPage.length).padStart(2, '0')}</span>
-        </h3>
-        <div className="projects-grid">
-          {projectLandingPage.map((project, index) => (
-            <ProjectCard project={project} index={index} key={project.link} />
-          ))}
-        </div>
-
-        <h3 className="portfolio-group">
-          Sites e sistemas <span className="portfolio-count">{String(projectsData.length).padStart(2, '0')}</span>
-        </h3>
-        <div className="projects-grid">
-          {projectsData.map((project, index) => (
-            <ProjectCard project={project} index={index} key={project.link} />
-          ))}
-        </div>
+      <h3 className="portfolio-group">
+        {t('portfolio.landing')} <span className="portfolio-count">{projectLandingPage.length}</span>
+      </h3>
+      <div className="projects-grid">
+        {projectLandingPage.map((project) => (
+          <ProjectCard project={project} key={project.link} />
+        ))}
       </div>
-    </section>
+
+      <h3 className="portfolio-group">
+        {t('portfolio.sites')} <span className="portfolio-count">{projectsData.length}</span>
+      </h3>
+      <div className="projects-grid">
+        {projectsData.map((project, i) => (
+          <ProjectCard project={project} featured={i === 0} key={project.link} />
+        ))}
+      </div>
+    </div>
+  </section>
   );
 };
 

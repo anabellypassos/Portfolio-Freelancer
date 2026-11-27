@@ -2,7 +2,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--rose-50);
+  background: var(--paper);
   position: relative;
 }
 
@@ -10,11 +10,9 @@
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 420px;
-  background-image: radial-gradient(rgba(184, 115, 115, 0.18) 1px, transparent 1px);
-  background-size: 24px 24px;
-  -webkit-mask-image: linear-gradient(#000, transparent);
-  mask-image: linear-gradient(#000, transparent);
+  height: 1px;
+  background: var(--line);
+  top: 80px;
   pointer-events: none;
 }
 
@@ -38,22 +36,28 @@
 }
 
 .logo-mark {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  color: var(--rose-dark);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
 }
 
 .logo-words strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: #4A3B3B;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
 .logo-words small {
-  font-size: 0.6rem;
-  color: #8E7A7A;
-  letter-spacing: 1px;
+  font-size: 0.78rem;
+  color: var(--ink-mute);
 }
 
 .page-back {
@@ -81,7 +85,7 @@
 .page-footer {
   text-align: center;
   font-size: 0.8rem;
-  color: #9b8f90;
+  color: var(--ink-mute);
   padding: 24px;
   border-top: 1px solid var(--line);
 }
@@ -100,6 +104,8 @@
 
 .review-page-intro h1 {
   font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
   line-height: 1.15;
   margin: 0 0 16px;
 }
@@ -126,17 +132,17 @@
 
 .star-picker label {
   cursor: pointer;
-  color: #E7D3D3;
+  color: var(--line-strong);
   transition: transform 0.15s, color 0.15s;
   display: flex;
 }
 
 .star-picker label.on {
-  color: #E3A54E;
+  color: #D99A2B;
 }
 
 .star-picker label.on svg {
-  fill: #E3A54E;
+  fill: #D99A2B;
 }
 
 .star-picker label:hover {
@@ -162,7 +168,7 @@
   gap: 8px;
   margin-top: 10px;
   padding: 12px 22px;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink);
@@ -172,8 +178,7 @@
 }
 
 .btn-google:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(184, 115, 115, 0.15);
+  border-color: var(--ink);
 }
 
 /* ---- /privacidade ---- */
@@ -182,14 +187,16 @@
   margin: 0 auto;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   padding: 44px clamp(22px, 5vw, 56px);
   line-height: 1.75;
-  color: #4b4446;
+  color: var(--ink-soft);
 }
 
 .legal h1 {
   font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0 0 6px;
 }
@@ -212,7 +219,7 @@
 .legal .updated {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: #a39596;
+  color: var(--ink-mute);
 }
 
 @media (max-width: 900px) {

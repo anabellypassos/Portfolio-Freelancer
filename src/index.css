@@ -1,17 +1,36 @@
-/* ===== Base global ===== */
+/* ===== Base global =====
+   Paleta: grafite + rosa da marca sobre um cinza frio (nada de creme).
+   Tipografia: Fira Sans (texto e títulos) + Fira Code (só para dados reais: URLs, medidas, código). */
 :root {
-  --rose: #D48E8E;
-  --rose-dark: #B87373;
-  --rose-deep: #C26F82;
-  --rose-50: #FFFAF9;
-  --rose-100: #FDF1F1;
-  --rose-200: #FCE7EA;
-  --ink: #2E2526;
-  --ink-soft: #6B5D5E;
-  --line: rgba(184, 115, 115, 0.18);
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --paper: #F5F4F7;
+  --surface: #FFFFFF;
+  --ink: #1F1B24;
+  --ink-soft: #5D5765;
+  --ink-mute: #8C8693;
+  --line: #E3E0E8;
+  --line-strong: #CFCAD6;
+
+  --rose: #C4486B;
+  --rose-dark: #A23A59;
+  --rose-deep: #A23A59;
+  --rose-50: #FBF4F6;
+  --rose-100: #F7E6EC;
+  --rose-200: #EFCFDA;
+  --signal: #2E9C6A;
+
+  --night: #1F1B24;
+  --night-2: #17141B;
+
+  --radius-lg: 14px;
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --wrap: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+
+  --font-display: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *,
@@ -28,15 +47,32 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--ink);
-  background: #fff;
+  background: var(--paper);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 h1,
-h2 {
+h2,
+h3 {
   font-family: var(--font-display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 img {
@@ -45,13 +81,25 @@ img {
 
 /* Garante que o título da seção não fique escondido atrás da nav-bar fixa */
 section {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 72px;
+}
+
+/* Cabeçalho padrão das seções: título + uma frase, alinhados à esquerda */
+.section-head {
+  max-width: 620px;
+  margin-bottom: 48px;
+}
+
+.section-head p {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
 }
 
 :focus-visible {
-  outline: 2px solid var(--rose-dark);
+  outline: 2px solid var(--rose);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 ::selection {
@@ -59,23 +107,53 @@ section {
   color: var(--ink);
 }
 
-/* Rótulo "técnico" usado acima dos títulos das seções */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--rose-dark);
+/* ===== Botões ===== */
+.btn-pink,
+.btn-outline {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.eyebrow::before {
-  content: '';
-  width: 18px;
-  height: 1px;
-  background: currentColor;
+.btn-pink {
+  background: var(--rose);
+  color: #fff;
+  border: 1px solid var(--rose);
+}
+
+.btn-pink:hover {
+  background: var(--rose-dark);
+  border-color: var(--rose-dark);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+/* Rótulo discreto (usado nas páginas internas) */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--rose);
+  margin-bottom: 10px;
 }
 
 .sr-only {
@@ -97,7 +175,7 @@ section {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+  background: var(--rose);
   transform-origin: 0 50%;
   z-index: 2000;
 }
@@ -112,6 +190,7 @@ section {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
